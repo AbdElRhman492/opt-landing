@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5E6AD2">
+<title>OpticsPro · The Complete Optical Practice Management System</title>
+<meta name="description" content="OpticsPro is the all-in-one management system for optical stores — POS, inventory, insurance, reports, and multi-branch operations in one beautifully designed platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ============================================================
+   DESIGN TOKENS — mirrors the app's token system exactly
+   ============================================================ */
+:root {
+  --bg-canvas:      #FAFBFC;
+  --bg-surface:     #FFFFFF;
+  --bg-subtle:      #F4F5F7;
+  --bg-muted:       #EBECF0;
+  --border-subtle:  #E4E6EB;
+  --border-default: #D5D8DF;
+  --border-strong:  #B7BCC7;
+  --text-primary:   #11141A;
+  --text-secondary: #5C6370;
+  --text-tertiary:  #8B919E;
+  --text-disabled:  #B7BCC7;
+
+  --primary:             #5E6AD2;
+  --primary-hover:       #4F58C0;
+  --primary-active:      #454DA8;
+  --primary-subtle-bg:   #EEF0FB;
+  --primary-subtle-text: #3A41A8;
+  --primary-fg:          #FFFFFF;
+  --focus-ring:          rgba(94,106,210,0.40);
+
+  --success:        #2BA471;
+  --success-bg:     #E7F6EF;
+  --success-text:   #1A7F54;
+  --warning:        #C77700;
+  --warning-bg:     #FBF1E3;
+  --warning-text:   #9A5B00;
+  --danger:         #E5484D;
+  --danger-bg:      #FCEDED;
+  --danger-text:    #C13438;
+  --info:           #3B82F6;
+  --info-bg:        #EAF2FE;
+  --info-text:      #2667C9;
+
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(16,20,26,.04);
+  --shadow-sm: 0 1px 3px rgba(16,20,26,.06);
+  --shadow-md: 0 4px 12px rgba(16,20,26,.08);
+  --shadow-lg: 0 12px 32px rgba(16,20,26,.12);
+  --shadow-xl: 0 24px 64px rgba(16,20,26,.16);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  --font-ui:   "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, monospace;
+  --font-ar:   "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+
+  --motion-fast: 120ms; --motion-base: 160ms; --motion-slow: 220ms;
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-canvas:      #0B0C0F;
+  --bg-surface:     #14161B;
+  --bg-subtle:      #1C1F26;
+  --bg-muted:       #23262E;
+  --border-subtle:  #23262E;
+  --border-default: #2D313B;
+  --border-strong:  #3A3F4B;
+  --text-primary:   #EDEEF1;
+  --text-secondary: #9CA3AF;
+  --text-tertiary:  #6B7280;
+  --text-disabled:  #4B5563;
+  --primary:             #7C84F0;
+  --primary-hover:       #8C93F2;
+  --primary-active:      #6A72E0;
+  --primary-subtle-bg:   #1E2138;
+  --primary-subtle-text: #AEB4F5;
+  --primary-fg:          #0B0C0F;
+  --focus-ring:          rgba(124,132,240,0.45);
+  --success: #3DBE86; --success-bg: #142A21; --success-text: #6FD7AB;
+  --warning: #E08A0E; --warning-bg: #2C2213; --warning-text: #F0B45C;
+  --danger:  #F1595E; --danger-bg:  #2E1618; --danger-text:  #F58E92;
+  --info:    #5C9BFF; --info-bg:    #13213B; --info-text:    #8FB8FF;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,.30);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.40);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.50);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,.60);
+  --shadow-xl: 0 24px 64px rgba(0,0,0,.70);
+  color-scheme: dark;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out);
+}
+h1,h2,h3,h4,h5 { margin: 0; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+p { margin: 0; }
+a { color: var(--primary); text-decoration: none; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--primary-subtle-bg); color: var(--primary-subtle-text); }
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+.container { max-width: 1200px; margin-inline: auto; padding-inline: var(--space-6); }
+@media (max-width: 768px) { .container { padding-inline: var(--space-4); } }
+
+.section { padding-block: var(--space-24); }
+@media (max-width: 768px) { .section { padding-block: var(--space-16); } }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+
+@media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr; }
+}
+
+.text-center { text-align: center; }
+.section-label {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--primary); background: var(--primary-subtle-bg);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  border-radius: var(--radius-full); padding: 5px 14px; margin-bottom: var(--space-4);
+}
+.section-label svg { width: 13px; height: 13px; }
+.section-title {
+  font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -.03em;
+  line-height: 1.1; margin-bottom: var(--space-5);
+}
+.section-desc {
+  font-size: 18px; color: var(--text-secondary); line-height: 1.65;
+  max-width: 56ch; margin: 0 auto;
+}
+@media (max-width: 768px) { .section-desc { font-size: 16px; } }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  padding: 9px 16px; transition: all var(--motion-fast) var(--ease-out);
+  white-space: nowrap; text-decoration: none;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus-ring); }
+
+.btn-primary { background: var(--primary); color: var(--primary-fg); box-shadow: var(--shadow-xs); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:active { background: var(--primary-active); }
+
+.btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-default); box-shadow: var(--shadow-xs); }
+.btn-secondary:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+.btn-lg { padding: 13px 24px; font-size: 16px; border-radius: var(--radius-lg); }
+.btn-xl { padding: 16px 32px; font-size: 17px; border-radius: var(--radius-lg); }
+
+.btn-row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in srgb, var(--bg-surface) 85%, transparent);
+  backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--motion-base) var(--ease-out);
+}
+.nav-inner {
+  display: flex; align-items: center; gap: var(--space-8);
+  height: 64px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: var(--space-3); text-decoration: none;
+  color: var(--text-primary); flex: none;
+}
+.nav-brand-mark {
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  background: var(--primary); color: var(--primary-fg);
+  display: grid; place-items: center; flex: none;
+  box-shadow: var(--shadow-sm);
+}
+.nav-brand-mark svg { width: 20px; height: 20px; }
+.nav-brand-name { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.nav-brand-name b { color: var(--primary); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--space-1); flex: 1;
+}
+.nav-link {
+  font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  padding: 6px 12px; border-radius: var(--radius-md);
+  transition: all var(--motion-fast) var(--ease-out); text-decoration: none;
+}
+.nav-link:hover { color: var(--text-primary); background: var(--bg-subtle); }
+.nav-link.active { color: var(--primary-subtle-text); background: var(--primary-subtle-bg); }
+.nav-spacer { flex: 1; }
+.nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+
+.nav-controls { display: flex; align-items: center; gap: var(--space-2); }
+.seg {
+  display: inline-flex; background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  padding: 2px; gap: 2px;
+}
+.seg button {
+  appearance: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 12px; font-weight: 500; color: var(--text-secondary);
+  background: transparent; padding: 5px 10px; border-radius: 4px;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all var(--motion-fast) var(--ease-out);
+}
+.seg button svg { width: 14px; height: 14px; }
+.seg button[aria-pressed="true"] { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-xs); }
+
+/* mobile nav */
+.nav-mobile-toggle {
+  display: none; appearance: none; border: 0; background: transparent;
+  cursor: pointer; color: var(--text-secondary); padding: var(--space-2);
+  border-radius: var(--radius-md);
+}
+.nav-mobile-toggle:hover { background: var(--bg-subtle); }
+.nav-mobile-toggle svg { width: 22px; height: 22px; display: block; }
+.mobile-menu {
+  display: none; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-link { display: block; }
+.mobile-menu-actions { display: flex; gap: var(--space-3); padding-top: var(--space-4); flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-actions, .nav-controls, .nav-spacer { display: none; }
+  .nav-mobile-toggle { display: flex; margin-inline-start: auto; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  padding-block: 80px 72px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%, color-mix(in srgb, var(--primary) 10%, transparent) 0%, transparent 70%),
+    var(--bg-canvas);
+  overflow: hidden; position: relative;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, color-mix(in srgb, var(--primary) 4%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--success) 3%, transparent) 0%, transparent 45%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; text-align: center; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--primary); background: var(--primary-subtle-bg);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  border-radius: var(--radius-full); padding: 6px 16px; margin-bottom: var(--space-6);
+  animation: fadeInUp .5s var(--ease-out) both;
+}
+.hero-badge svg { width: 13px; height: 13px; }
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success); animation: pulseDot 1.5s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.hero-title {
+  font-size: clamp(36px, 6vw, 72px); font-weight: 800;
+  letter-spacing: -.04em; line-height: 1.0; margin-bottom: var(--space-6);
+  animation: fadeInUp .5s var(--ease-out) .1s both;
+}
+.hero-title .accent {
+  color: var(--primary);
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 70%, var(--success)));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-desc {
+  font-size: clamp(16px, 2vw, 20px); color: var(--text-secondary); line-height: 1.65;
+  max-width: 58ch; margin: 0 auto var(--space-8);
+  animation: fadeInUp .5s var(--ease-out) .2s both;
+}
+.hero-actions {
+  display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap;
+  margin-bottom: var(--space-10);
+  animation: fadeInUp .5s var(--ease-out) .3s both;
+}
+.hero-trust {
+  display: flex; align-items: center; gap: var(--space-6); justify-content: center;
+  flex-wrap: wrap; margin-bottom: var(--space-12);
+  animation: fadeInUp .5s var(--ease-out) .4s both;
+}
+.hero-trust-item {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: 13px; color: var(--text-tertiary); font-weight: 500;
+}
+.hero-trust-item svg { width: 15px; height: 15px; color: var(--success); }
+
+/* App preview screenshot */
+.hero-preview {
+  position: relative; margin-top: var(--space-2);
+  animation: fadeInUp .6s var(--ease-out) .5s both;
+}
+.hero-preview-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-2xl);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 15%, transparent),
+    var(--shadow-xl),
+    0 0 120px color-mix(in srgb, var(--primary) 6%, transparent);
+  overflow: hidden;
+}
+.preview-bar {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 14px 20px; background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.preview-dots { display: flex; gap: 6px; }
+.preview-dots span {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.preview-dots span:nth-child(1) { background: #FF6058; }
+.preview-dots span:nth-child(2) { background: #FFBF2C; }
+.preview-dots span:nth-child(3) { background: #27C93F; }
+.preview-url {
+  flex: 1; text-align: center; font-size: 12px;
+  color: var(--text-tertiary); font-family: var(--font-mono);
+}
+.preview-body { display: flex; min-height: 380px; }
+.preview-sidebar {
+  width: 200px; flex: none; border-inline-end: 1px solid var(--border-subtle);
+  background: var(--bg-surface); padding: var(--space-4);
+}
+.preview-sidebar-brand {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: var(--space-5); padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.preview-sidebar-mark {
+  width: 24px; height: 24px; border-radius: 5px;
+  background: var(--primary); display: grid; place-items: center;
+}
+.preview-sidebar-mark svg { width: 14px; height: 14px; color: white; }
+.preview-sidebar-name { font-size: 13px; font-weight: 600; }
+.preview-sidebar-name b { color: var(--primary); }
+.preview-nav-group { margin-bottom: var(--space-4); }
+.preview-nav-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-tertiary); margin-bottom: 4px; }
+.preview-nav-item {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 8px; border-radius: 5px; margin-bottom: 2px;
+  font-size: 12px; font-weight: 500; color: var(--text-secondary);
+}
+.preview-nav-item.active { background: var(--primary-subtle-bg); color: var(--primary-subtle-text); }
+.preview-nav-item svg { width: 13px; height: 13px; flex: none; }
+.preview-main { flex: 1; padding: var(--space-5); background: var(--bg-canvas); }
+.preview-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: var(--space-4); }
+.preview-kpi {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: 8px; padding: 10px; box-shadow: var(--shadow-xs);
+}
+.preview-kpi-label { font-size: 10px; color: var(--text-tertiary); margin-bottom: 4px; }
+.preview-kpi-val { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.preview-kpi-change { font-size: 9px; margin-top: 2px; }
+.preview-kpi-change.up { color: var(--success-text); }
+.preview-chart-card {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: 8px; padding: 12px; box-shadow: var(--shadow-xs);
+}
+.preview-chart-title { font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+.preview-chart { display: flex; align-items: flex-end; gap: 4px; height: 80px; }
+.preview-bar-item {
+  flex: 1; background: var(--primary-subtle-bg); border-radius: 3px 3px 0 0;
+  position: relative; transition: height .3s var(--ease-out);
+}
+.preview-bar-item.active { background: var(--primary); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   LOGOS / TRUST BAR
+   ============================================================ */
+.logos-bar {
+  padding-block: var(--space-10);
+  border-block: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.logos-label {
+  text-align: center; font-size: 13px; color: var(--text-tertiary);
+  font-weight: 500; margin-bottom: var(--space-6);
+}
+.logos-grid {
+  display: flex; flex-wrap: wrap; gap: var(--space-8);
+  justify-content: center; align-items: center;
+}
+.logo-item {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: 16px; font-weight: 700; letter-spacing: -.02em;
+  color: var(--text-tertiary); opacity: .6;
+  transition: opacity var(--motion-base);
+}
+.logo-item:hover { opacity: 1; }
+.logo-item-mark {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: grid; place-items: center;
+}
+.logo-item-mark svg { width: 16px; height: 16px; color: white; }
+
+/* ============================================================
+   STATS
+   ============================================================ */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border-subtle);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
+  overflow: hidden; background-image: linear-gradient(var(--border-subtle), var(--border-subtle));
+}
+@media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat-item {
+  padding: var(--space-8); background: var(--bg-surface);
+  text-align: center;
+}
+.stat-num {
+  font-size: clamp(32px, 4vw, 48px); font-weight: 800;
+  letter-spacing: -.04em; color: var(--primary); margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+
+/* ============================================================
+   FEATURES GRID
+   ============================================================ */
+.features-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+@media (max-width: 1024px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } }
+
+.feature-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--motion-base) var(--ease-out);
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: "";
+  position: absolute; top: 0; inset-inline-start: 0; inset-inline-end: 0;
+  height: 3px; background: var(--primary); opacity: 0;
+  transition: opacity var(--motion-base) var(--ease-out);
+}
+.feature-card:hover {
+  border-color: var(--border-default); box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.feature-card:hover::before { opacity: 1; }
+
+.feature-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-md);
+  display: grid; place-items: center; margin-bottom: var(--space-4);
+  background: var(--primary-subtle-bg); color: var(--primary-subtle-text);
+  flex: none;
+}
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-icon.green  { background: var(--success-bg); color: var(--success-text); }
+.feature-icon.amber  { background: var(--warning-bg); color: var(--warning-text); }
+.feature-icon.indigo { background: var(--primary-subtle-bg); color: var(--primary-subtle-text); }
+.feature-icon.blue   { background: var(--info-bg); color: var(--info-text); }
+.feature-icon.red    { background: var(--danger-bg); color: var(--danger-text); }
+
+.feature-title {
+  font-size: 16px; font-weight: 600; margin-bottom: var(--space-2);
+}
+.feature-desc {
+  font-size: 14px; color: var(--text-secondary); line-height: 1.6;
+}
+.feature-pills {
+  display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4);
+}
+.feature-pill {
+  font-size: 11px; font-weight: 500; padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle); color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* feature spotlight */
+.feature-spotlight {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-16); align-items: center;
+  margin-bottom: var(--space-16);
+}
+.feature-spotlight:nth-child(even) { direction: rtl; }
+.feature-spotlight:nth-child(even) > * { direction: ltr; }
+@media (max-width: 768px) {
+  .feature-spotlight, .feature-spotlight:nth-child(even) { grid-template-columns: 1fr; direction: ltr; }
+}
+.spotlight-content { }
+.spotlight-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--primary); margin-bottom: var(--space-3);
+}
+.spotlight-title {
+  font-size: clamp(24px, 3vw, 36px); font-weight: 700;
+  letter-spacing: -.03em; line-height: 1.15; margin-bottom: var(--space-4);
+}
+.spotlight-desc {
+  font-size: 16px; color: var(--text-secondary); line-height: 1.65;
+  margin-bottom: var(--space-6);
+}
+.spotlight-list { display: grid; gap: var(--space-3); }
+.spotlight-item {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+}
+.spotlight-check {
+  width: 20px; height: 20px; border-radius: 50%; flex: none; margin-top: 2px;
+  background: var(--success-bg); color: var(--success); display: grid; place-items: center;
+}
+.spotlight-check svg { width: 12px; height: 12px; }
+.spotlight-item-text { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+.spotlight-item-text b { color: var(--text-primary); }
+
+.spotlight-visual {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-2xl); box-shadow: var(--shadow-lg);
+  overflow: hidden; min-height: 320px;
+}
+.mock-screen {
+  background: var(--bg-canvas); padding: var(--space-5);
+}
+.mock-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+.mock-title { font-size: 16px; font-weight: 600; }
+.mock-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: var(--radius-full); background: var(--success-bg); color: var(--success-text);
+}
+.mock-row {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3);
+  border-radius: var(--radius-md); background: var(--bg-surface);
+  border: 1px solid var(--border-subtle); margin-bottom: var(--space-2);
+}
+.mock-avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex: none;
+  background: var(--primary-subtle-bg); color: var(--primary-subtle-text);
+  display: grid; place-items: center; font-size: 12px; font-weight: 600;
+}
+.mock-info { flex: 1; }
+.mock-name { font-size: 13px; font-weight: 500; }
+.mock-sub { font-size: 11px; color: var(--text-tertiary); }
+.mock-amount { font-size: 14px; font-weight: 600; font-family: var(--font-mono); }
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); position: relative; }
+@media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+.steps::before {
+  content: "";
+  position: absolute; top: 28px; inset-inline-start: calc(16.6% + 20px); inset-inline-end: calc(16.6% + 20px);
+  height: 1px; background: linear-gradient(90deg, var(--border-subtle), var(--primary), var(--border-subtle));
+  z-index: 0;
+}
+@media (max-width: 768px) { .steps::before { display: none; } }
+.step-item { text-align: center; position: relative; z-index: 1; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--primary); color: var(--primary-fg);
+  display: grid; place-items: center; margin: 0 auto var(--space-5);
+  font-size: 20px; font-weight: 700; box-shadow: 0 0 0 6px var(--primary-subtle-bg);
+}
+.step-title { font-size: 18px; font-weight: 600; margin-bottom: var(--space-2); }
+.step-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ============================================================
+   PRICING
+   ============================================================ */
+.pricing-toggle {
+  display: flex; align-items: center; gap: var(--space-3);
+  justify-content: center; margin-bottom: var(--space-10);
+}
+.pricing-toggle span { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+.toggle-track {
+  width: 44px; height: 24px; border-radius: var(--radius-full);
+  background: var(--border-default); cursor: pointer;
+  position: relative; transition: background var(--motion-base) var(--ease-out);
+}
+.toggle-track.on { background: var(--primary); }
+.toggle-thumb {
+  position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+  border-radius: 50%; background: white; box-shadow: var(--shadow-sm);
+  transition: transform var(--motion-base) var(--ease-out);
+}
+.toggle-track.on .toggle-thumb { transform: translateX(20px); }
+.savings-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  background: var(--success-bg); color: var(--success-text);
+  border-radius: var(--radius-full); border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
+}
+
+.plans-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 1024px) { .plans-grid { grid-template-columns: 1fr; } }
+
+.plan-card {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl); padding: var(--space-6);
+  box-shadow: var(--shadow-xs); position: relative;
+  transition: all var(--motion-base) var(--ease-out);
+}
+.plan-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.plan-card.featured {
+  border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-subtle-bg), var(--shadow-lg);
+  background: linear-gradient(180deg, var(--primary-subtle-bg) 0%, var(--bg-surface) 60%);
+}
+.plan-popular {
+  position: absolute; top: -12px; inset-inline-start: 50%; transform: translateX(-50%);
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--primary); color: var(--primary-fg);
+  padding: 5px 16px; border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm); white-space: nowrap;
+}
+.plan-name { font-size: 18px; font-weight: 600; margin-bottom: var(--space-1); }
+.plan-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-5); }
+.plan-price-area { margin-bottom: var(--space-5); }
+.plan-price {
+  font-size: 40px; font-weight: 800; letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.plan-price .per { font-size: 16px; font-weight: 400; color: var(--text-secondary); letter-spacing: 0; }
+.plan-orig { font-size: 14px; color: var(--text-tertiary); text-decoration: line-through; margin-top: 2px; }
+.plan-features { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+.plan-feat {
+  display: flex; align-items: flex-start; gap: var(--space-2);
+  font-size: 14px; color: var(--text-secondary);
+}
+.plan-feat svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.plan-feat.check svg { color: var(--success); }
+.plan-feat.cross { color: var(--text-tertiary); }
+.plan-feat.cross svg { color: var(--text-disabled); }
+.plan-cta { width: 100%; justify-content: center; font-size: 15px; }
+
+/* payment methods */
+.payment-methods {
+  display: flex; gap: var(--space-3); flex-wrap: wrap;
+  justify-content: center; margin-top: var(--space-8);
+}
+.payment-method {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: 8px 16px; background: var(--bg-surface);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  font-size: 13px; font-weight: 600; color: var(--text-secondary);
+  box-shadow: var(--shadow-xs);
+}
+.payment-method svg { width: 18px; height: 18px; flex: none; }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+@media (max-width: 1024px) { .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+.testimonial-card {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl); padding: var(--space-6);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--motion-base) var(--ease-out);
+}
+.testimonial-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.testimonial-stars { display: flex; gap: 3px; margin-bottom: var(--space-4); }
+.testimonial-stars svg { width: 16px; height: 16px; color: #FFBF2C; fill: #FFBF2C; }
+.testimonial-text {
+  font-size: 15px; line-height: 1.7; color: var(--text-secondary);
+  margin-bottom: var(--space-5);
+}
+.testimonial-text b { color: var(--text-primary); }
+.testimonial-author { display: flex; align-items: center; gap: var(--space-3); }
+.testimonial-avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background: var(--primary-subtle-bg); color: var(--primary-subtle-text);
+  display: grid; place-items: center; font-size: 14px; font-weight: 600;
+}
+.testimonial-name { font-size: 14px; font-weight: 600; }
+.testimonial-role { font-size: 12px; color: var(--text-tertiary); }
+
+/* ============================================================
+   REGISTRATION FORM
+   ============================================================ */
+.register-section {
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 100%, color-mix(in srgb, var(--primary) 8%, transparent) 0%, transparent 70%),
+    var(--bg-canvas);
+  padding-block: var(--space-24);
+}
+.register-wrapper {
+  max-width: 900px; margin-inline: auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-12); align-items: start;
+}
+@media (max-width: 768px) { .register-wrapper { grid-template-columns: 1fr; } }
+
+.register-pitch .rp-title { font-size: clamp(26px, 3vw, 40px); font-weight: 700; letter-spacing: -.03em; margin-bottom: var(--space-4); }
+.register-pitch .rp-desc { font-size: 16px; color: var(--text-secondary); line-height: 1.65; margin-bottom: var(--space-6); }
+.register-benefits { display: grid; gap: var(--space-3); }
+.register-benefit {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+}
+.rb-icon {
+  width: 32px; height: 32px; border-radius: var(--radius-md); flex: none;
+  background: var(--primary-subtle-bg); color: var(--primary);
+  display: grid; place-items: center;
+}
+.rb-icon svg { width: 16px; height: 16px; }
+.rb-text { flex: 1; }
+.rb-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.rb-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+/* form */
+.register-form {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-2xl); padding: var(--space-8);
+  box-shadow: var(--shadow-lg);
+}
+.form-title { font-size: 20px; font-weight: 600; margin-bottom: var(--space-1); }
+.form-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: var(--space-6); }
+.form-steps { display: flex; gap: var(--space-2); margin-bottom: var(--space-6); }
+.form-step-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border-default); transition: background var(--motion-base);
+}
+.form-step-dot.active { background: var(--primary); width: 24px; border-radius: var(--radius-full); }
+.form-step-dot.done { background: var(--success); }
+
+.field { display: grid; gap: 6px; margin-bottom: var(--space-4); }
+.field > label { font-size: 13px; font-weight: 500; }
+.field .field-hint { font-size: 12px; color: var(--text-tertiary); }
+.input, .select {
+  width: 100%; font: inherit; font-size: 14px;
+  color: var(--text-primary); background: var(--bg-surface);
+  border: 1px solid var(--border-default); border-radius: var(--radius-md);
+  padding: 9px 12px;
+  transition: border-color var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
+}
+.input::placeholder { color: var(--text-tertiary); }
+.input:focus, .select:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap .lead-icon { position: absolute; left: 11px; color: var(--text-tertiary); width: 16px; height: 16px; pointer-events: none; }
+.input-wrap .input { padding-left: 36px; }
+.select { appearance: none; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238B919E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+.plan-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-bottom: var(--space-5); }
+@media (max-width: 480px) { .plan-select-grid { grid-template-columns: 1fr; } }
+.plan-select-opt {
+  border: 2px solid var(--border-subtle); border-radius: var(--radius-lg);
+  padding: var(--space-4); cursor: pointer;
+  transition: all var(--motion-fast) var(--ease-out);
+  position: relative;
+}
+.plan-select-opt:hover { border-color: var(--primary); background: var(--primary-subtle-bg); }
+.plan-select-opt.selected { border-color: var(--primary); background: var(--primary-subtle-bg); }
+.plan-select-opt .pso-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.plan-select-opt .pso-price { font-size: 16px; font-weight: 700; color: var(--primary); }
+.plan-select-opt .pso-per { font-size: 11px; color: var(--text-tertiary); }
+.plan-select-opt .pso-check {
+  position: absolute; top: 8px; right: 8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--primary); color: white;
+  display: none; place-items: center;
+}
+.plan-select-opt .pso-check svg { width: 11px; height: 11px; }
+.plan-select-opt.selected .pso-check { display: grid; }
+
+.payment-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); margin-bottom: var(--space-5); }
+.payment-opt {
+  border: 2px solid var(--border-subtle); border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4); cursor: pointer;
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: 13px; font-weight: 500;
+  transition: all var(--motion-fast) var(--ease-out);
+}
+.payment-opt:hover { border-color: var(--primary); background: var(--primary-subtle-bg); }
+.payment-opt.selected { border-color: var(--primary); background: var(--primary-subtle-bg); color: var(--primary-subtle-text); }
+.payment-opt svg { width: 18px; height: 18px; flex: none; }
+.payment-opt-radio {
+  width: 16px; height: 16px; border-radius: 50%; flex: none; margin-inline-start: auto;
+  border: 2px solid var(--border-default); transition: all var(--motion-fast);
+}
+.payment-opt.selected .payment-opt-radio {
+  border-color: var(--primary); border-width: 5px; background: var(--bg-surface);
+}
+
+.card-fields { display: none; }
+.card-fields.show { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+.card-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+.form-divider { display: flex; align-items: center; gap: var(--space-3); margin-block: var(--space-4); }
+.form-divider span { font-size: 12px; color: var(--text-tertiary); white-space: nowrap; }
+.form-divider::before, .form-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
+
+.form-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: var(--space-4); gap: var(--space-3); flex-wrap: wrap;
+}
+.form-terms { font-size: 12px; color: var(--text-tertiary); line-height: 1.5; }
+.form-terms a { color: var(--primary); }
+
+.secure-badge {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: 12px; color: var(--text-tertiary);
+}
+.secure-badge svg { width: 14px; height: 14px; color: var(--success); }
+
+/* form panel switching */
+.form-panel { display: none; }
+.form-panel.active { display: block; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-list { display: grid; gap: var(--space-3); max-width: 800px; margin-inline: auto; }
+.faq-item {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.faq-q {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4); padding: var(--space-4) var(--space-5);
+  font: inherit; font-size: 15px; font-weight: 500; text-align: start;
+  cursor: pointer; background: transparent; border: 0; color: var(--text-primary);
+  transition: background var(--motion-fast);
+}
+.faq-q:hover { background: var(--bg-subtle); }
+.faq-q svg { width: 18px; height: 18px; flex: none; color: var(--text-tertiary); transition: transform var(--motion-base) var(--ease-out); }
+.faq-item.open .faq-q svg { transform: rotate(45deg); }
+.faq-a {
+  display: none; padding: 0 var(--space-5) var(--space-5);
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ============================================================
+   CTA FOOTER
+   ============================================================ */
+.cta-section {
+  background: var(--primary);
+  padding-block: var(--space-20);
+}
+.cta-inner { text-align: center; }
+.cta-title {
+  font-size: clamp(28px, 4vw, 52px); font-weight: 800;
+  letter-spacing: -.04em; color: white; margin-bottom: var(--space-5);
+}
+.cta-desc { font-size: 18px; color: rgba(255,255,255,.75); margin-bottom: var(--space-8); }
+.cta-actions { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+.cta-btn-white {
+  background: white; color: var(--primary); border-color: transparent;
+  box-shadow: var(--shadow-md);
+}
+.cta-btn-white:hover { background: var(--bg-subtle); }
+.cta-btn-outline {
+  background: transparent; color: white;
+  border: 1.5px solid rgba(255,255,255,.35);
+}
+.cta-btn-outline:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.6); }
+.cta-trust { margin-top: var(--space-8); display: flex; gap: var(--space-6); justify-content: center; flex-wrap: wrap; }
+.cta-trust-item { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; color: rgba(255,255,255,.7); }
+.cta-trust-item svg { width: 14px; height: 14px; color: rgba(255,255,255,.5); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
+  padding-block: var(--space-16) var(--space-8);
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-8); margin-bottom: var(--space-12);
+}
+@media (max-width: 768px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+.footer-brand-mark {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  background: var(--primary); display: grid; place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.footer-brand-mark svg { width: 20px; height: 20px; color: white; }
+.footer-brand-name {
+  font-size: 18px; font-weight: 700; letter-spacing: -.02em;
+  margin-block: var(--space-3) var(--space-2);
+}
+.footer-brand-name b { color: var(--primary); }
+.footer-brand-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; max-width: 36ch; }
+.footer-col-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-tertiary); margin-bottom: var(--space-4); }
+.footer-links { display: grid; gap: var(--space-3); }
+.footer-link { font-size: 14px; color: var(--text-secondary); transition: color var(--motion-fast); }
+.footer-link:hover { color: var(--text-primary); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: var(--space-6); border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap; gap: var(--space-4);
+}
+.footer-copy { font-size: 13px; color: var(--text-tertiary); }
+.footer-bottom-links { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+.footer-bottom-link { font-size: 13px; color: var(--text-tertiary); transition: color var(--motion-fast); }
+.footer-bottom-link:hover { color: var(--text-primary); }
+
+/* ============================================================
+   MISC UTILITY
+   ============================================================ */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: var(--radius-full); border: 1px solid transparent; line-height: 1.4;
+}
+.badge-success { background: var(--success-bg); color: var(--success-text); }
+.badge-info    { background: var(--info-bg); color: var(--info-text); }
+.badge-primary { background: var(--primary-subtle-bg); color: var(--primary-subtle-text); }
+
+.divider { height: 1px; background: var(--border-subtle); margin-block: var(--space-8); }
+
+/* success state */
+.form-success {
+  display: none; text-align: center; padding: var(--space-8);
+}
+.form-success.show { display: block; }
+.success-icon {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto var(--space-5);
+  background: var(--success-bg); color: var(--success); display: grid; place-items: center;
+  animation: successPop .4s var(--ease-out);
+}
+@keyframes successPop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.success-icon svg { width: 32px; height: 32px; }
+.success-title { font-size: 20px; font-weight: 700; margin-bottom: var(--space-2); }
+.success-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* scroll animations */
+[data-animate] {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+}
+[data-animate].in-view { opacity: 1; transform: none; }
+[data-animate-delay="1"] { transition-delay: .1s; }
+[data-animate-delay="2"] { transition-delay: .2s; }
+[data-animate-delay="3"] { transition-delay: .3s; }
+[data-animate-delay="4"] { transition-delay: .4s; }
+
+/* counter animation */
+.count-num { display: inline-block; }
+
+/* highlight box */
+.highlight-box {
+  background: var(--primary-subtle-bg); border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  border-radius: var(--radius-lg); padding: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+.highlight-box .hb-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--primary); margin-bottom: var(--space-2); }
+.highlight-box .hb-text { font-size: 15px; color: var(--text-primary); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="nav-brand-mark"><i data-lucide="glasses"></i></span>
+        <span class="nav-brand-name">Optics<b>Pro</b></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </div>
+
+      <div class="nav-spacer"></div>
+
+      <div class="nav-controls">
+        <div class="seg" id="theme-seg" title="Theme">
+          <button data-theme-btn="light" aria-pressed="true"><i data-lucide="sun"></i></button>
+          <button data-theme-btn="dark" aria-pressed="false"><i data-lucide="moon"></i></button>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="OpticsPro Login.html" class="btn btn-ghost">Sign In</a>
+        <a href="#register" class="btn btn-primary"><i data-lucide="zap"></i> Start Free Trial</a>
+      </div>
+
+      <button class="nav-mobile-toggle" id="mobileMenuBtn" aria-label="Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#how-it-works" class="nav-link">How It Works</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#testimonials" class="nav-link">Reviews</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+    <div class="mobile-menu-actions">
+      <a href="OpticsPro Login.html" class="btn btn-secondary" style="flex:1">Sign In</a>
+      <a href="#register" class="btn btn-primary" style="flex:1"><i data-lucide="zap"></i> Start Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="live-dot"></span>
+        <span>Now serving 500+ optical stores across the region</span>
+      </div>
+
+      <h1 class="hero-title">
+        The Complete Platform<br>for <span class="accent">Optical Stores</span>
+      </h1>
+
+      <p class="hero-desc">
+        From POS to inventory, insurance approvals, multi-branch operations, and detailed reports — OpticsPro puts everything your optical business needs in one beautifully designed system.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#register" class="btn btn-primary btn-xl">
+          <i data-lucide="play"></i>
+          Start 14-Day Free Trial
+        </a>
+        <a href="#features" class="btn btn-secondary btn-xl">
+          <i data-lucide="eye"></i>
+          Explore Features
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <i data-lucide="check-circle-2"></i>
+          No credit card required
+        </div>
+        <div class="hero-trust-item">
+          <i data-lucide="check-circle-2"></i>
+          14-day free trial
+        </div>
+        <div class="hero-trust-item">
+          <i data-lucide="check-circle-2"></i>
+          Cancel any time
+        </div>
+        <div class="hero-trust-item">
+          <i data-lucide="check-circle-2"></i>
+          Setup in 5 minutes
+        </div>
+      </div>
+
+      <!-- App Preview -->
+      <div class="hero-preview">
+        <div class="hero-preview-frame">
+          <div class="preview-bar">
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-url">andalus.opticspro.app/dashboard</div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-sidebar">
+              <div class="preview-sidebar-brand">
+                <div class="preview-sidebar-mark"><i data-lucide="glasses"></i></div>
+                <div class="preview-sidebar-name">Optics<b>Pro</b></div>
+              </div>
+              <div class="preview-nav-group">
+                <div class="preview-nav-label">Main</div>
+                <div class="preview-nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</div>
+                <div class="preview-nav-item"><i data-lucide="scan-barcode"></i> POS</div>
+                <div class="preview-nav-item"><i data-lucide="shopping-bag"></i> Orders</div>
+                <div class="preview-nav-item"><i data-lucide="users"></i> Customers</div>
+              </div>
+              <div class="preview-nav-group">
+                <div class="preview-nav-label">Inventory</div>
+                <div class="preview-nav-item"><i data-lucide="glasses"></i> Frames</div>
+                <div class="preview-nav-item"><i data-lucide="circle"></i> Lenses</div>
+                <div class="preview-nav-item"><i data-lucide="shield-check"></i> Insurance</div>
+              </div>
+              <div class="preview-nav-group">
+                <div class="preview-nav-label">Finance</div>
+                <div class="preview-nav-item"><i data-lucide="wallet"></i> Cash Sessions</div>
+                <div class="preview-nav-item"><i data-lucide="bar-chart-3"></i> Reports</div>
+              </div>
+            </div>
+            <div class="preview-main">
+              <div class="preview-kpis">
+                <div class="preview-kpi">
+                  <div class="preview-kpi-label">Today's Revenue</div>
+                  <div class="preview-kpi-val">18,450</div>
+                  <div class="preview-kpi-change up">↑ 12%</div>
+                </div>
+                <div class="preview-kpi">
+                  <div class="preview-kpi-label">Orders Today</div>
+                  <div class="preview-kpi-val">37</div>
+                  <div class="preview-kpi-change up">↑ 8%</div>
+                </div>
+                <div class="preview-kpi">
+                  <div class="preview-kpi-label">Customers</div>
+                  <div class="preview-kpi-val">1,284</div>
+                  <div class="preview-kpi-change up">↑ 5%</div>
+                </div>
+                <div class="preview-kpi">
+                  <div class="preview-kpi-label">Low Stock</div>
+                  <div class="preview-kpi-val" style="color:var(--danger)">5</div>
+                  <div class="preview-kpi-change" style="color:var(--warning-text)">⚠ Reorder</div>
+                </div>
+              </div>
+              <div class="preview-chart-card">
+                <div class="preview-chart-title">Revenue — Last 7 Days</div>
+                <div class="preview-chart" id="previewChart">
+                  <!-- bars generated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOGOS / TRUST BAR
+     ============================================================ -->
+<div class="logos-bar">
+  <div class="container">
+    <p class="logos-label">Trusted by optical stores and chains</p>
+    <div class="logos-grid">
+      <div class="logo-item">
+        <div class="logo-item-mark" style="background:#5E6AD2"><i data-lucide="glasses" style="width:16px;height:16px;color:white"></i></div>
+        Andalus Optics
+      </div>
+      <div class="logo-item">
+        <div class="logo-item-mark" style="background:#2BA471"><i data-lucide="eye" style="width:16px;height:16px;color:white"></i></div>
+        Vision Plus
+      </div>
+      <div class="logo-item">
+        <div class="logo-item-mark" style="background:#C77700"><i data-lucide="sun" style="width:16px;height:16px;color:white"></i></div>
+        Golden Lenses
+      </div>
+      <div class="logo-item">
+        <div class="logo-item-mark" style="background:#E5484D"><i data-lucide="heart" style="width:16px;height:16px;color:white"></i></div>
+        CareVision
+      </div>
+      <div class="logo-item">
+        <div class="logo-item-mark" style="background:#3B82F6"><i data-lucide="shield" style="width:16px;height:16px;color:white"></i></div>
+        Shield Optics
+      </div>
+      <div class="logo-item">
+        <div class="logo-item-mark" style="background:#8B5CF6"><i data-lucide="star" style="width:16px;height:16px;color:white"></i></div>
+        Elite Frames
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STATS
+     ============================================================ -->
+<section class="section" style="padding-block: var(--space-16);">
+  <div class="container">
+    <div class="stats-grid" data-animate>
+      <div class="stat-item">
+        <div class="stat-num"><span class="count-num" data-count="500">0</span>+</div>
+        <div class="stat-label">Active Optical Stores</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="count-num" data-count="2800">0</span>+</div>
+        <div class="stat-label">Branches Managed</div>
+      </div>
+      <div class="stat-num" style="display:contents">
+        <div class="stat-item">
+          <div class="stat-num"><span class="count-num" data-count="1200000">0</span>+</div>
+          <div class="stat-label">Orders Processed</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="count-num" data-count="99">0</span>.9%</div>
+        <div class="stat-label">Uptime SLA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES GRID
+     ============================================================ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-12)" data-animate>
+      <div class="section-label"><i data-lucide="sparkles"></i> Features</div>
+      <h2 class="section-title">Everything your optical store needs</h2>
+      <p class="section-desc">A complete, integrated system designed specifically for optical stores — no workarounds, no patchwork of apps.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" data-animate data-animate-delay="1">
+        <div class="feature-icon indigo"><i data-lucide="scan-barcode"></i></div>
+        <h3 class="feature-title">Point of Sale (POS)</h3>
+        <p class="feature-desc">Fast, intuitive POS designed for optical workflows. Process prescriptions, frame selection, and lens orders in minutes.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Rx integration</span>
+          <span class="feature-pill">Quick add</span>
+          <span class="feature-pill">Barcode scan</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="2">
+        <div class="feature-icon green"><i data-lucide="glasses"></i></div>
+        <h3 class="feature-title">Frames & Lens Inventory</h3>
+        <p class="feature-desc">Track every frame SKU and lens option across all branches. Get low-stock alerts and purchase order workflows.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Multi-branch stock</span>
+          <span class="feature-pill">Low-stock alerts</span>
+          <span class="feature-pill">Purchase orders</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="3">
+        <div class="feature-icon blue"><i data-lucide="shield-check"></i></div>
+        <h3 class="feature-title">Insurance Management</h3>
+        <p class="feature-desc">Handle insurance approvals, claims, and coverage limits directly within the system. Supports major Egyptian insurers.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Approval workflows</span>
+          <span class="feature-pill">Claims tracking</span>
+          <span class="feature-pill">Coverage limits</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="1">
+        <div class="feature-icon amber"><i data-lucide="users"></i></div>
+        <h3 class="feature-title">Customer Management</h3>
+        <p class="feature-desc">Full customer profiles with prescription history, order history, SMS notifications, and birthday reminders.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Rx history</span>
+          <span class="feature-pill">SMS alerts</span>
+          <span class="feature-pill">Loyalty notes</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="2">
+        <div class="feature-icon indigo"><i data-lucide="bar-chart-3"></i></div>
+        <h3 class="feature-title">Reports & Analytics</h3>
+        <p class="feature-desc">Revenue breakdowns, sales reports, lens-type analysis, and branch performance comparisons — all exportable.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Sales reports</span>
+          <span class="feature-pill">Branch compare</span>
+          <span class="feature-pill">CSV export</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="3">
+        <div class="feature-icon green"><i data-lucide="wallet"></i></div>
+        <h3 class="feature-title">Cash Session Management</h3>
+        <p class="feature-desc">Open and close cash sessions with audit trails. Track cash, card, and insurance payments separately.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Session audit</span>
+          <span class="feature-pill">Multi-payment</span>
+          <span class="feature-pill">Daily reconcile</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="1">
+        <div class="feature-icon blue"><i data-lucide="layers"></i></div>
+        <h3 class="feature-title">Multi-Branch Operations</h3>
+        <p class="feature-desc">Manage unlimited branches from a single dashboard. Transfer stock, compare performance, and control access.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Centralized view</span>
+          <span class="feature-pill">Stock transfers</span>
+          <span class="feature-pill">Role-based access</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="2">
+        <div class="feature-icon red"><i data-lucide="receipt"></i></div>
+        <h3 class="feature-title">Expenses Tracking</h3>
+        <p class="feature-desc">Log operational expenses, upcoming bills, and recurring costs. Never miss a payment again.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Bill reminders</span>
+          <span class="feature-pill">Categories</span>
+          <span class="feature-pill">Recurring</span>
+        </div>
+      </div>
+
+      <div class="feature-card" data-animate data-animate-delay="3">
+        <div class="feature-icon amber"><i data-lucide="wifi-off"></i></div>
+        <h3 class="feature-title">Works Offline</h3>
+        <p class="feature-desc">Keep serving customers even when the internet is down. Changes sync automatically when you're back online.</p>
+        <div class="feature-pills">
+          <span class="feature-pill">Offline-first</span>
+          <span class="feature-pill">Auto-sync</span>
+          <span class="feature-pill">Conflict resolve</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURE SPOTLIGHTS
+     ============================================================ -->
+<section class="section" style="background: var(--bg-surface); padding-block: var(--space-24);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-16)" data-animate>
+      <div class="section-label"><i data-lucide="zap"></i> Deep Dive</div>
+      <h2 class="section-title">Built for how optical stores actually work</h2>
+    </div>
+
+    <!-- Spotlight 1: POS -->
+    <div class="feature-spotlight" data-animate>
+      <div class="spotlight-content">
+        <div class="spotlight-eyebrow">Point of Sale</div>
+        <h3 class="spotlight-title">Process orders in under 2 minutes</h3>
+        <p class="spotlight-desc">Our POS flow is built around the optical ordering process — prescription entry, frame selection, lens choice, and payment in a clear, guided flow that your team can master in minutes.</p>
+        <div class="spotlight-list">
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Guided prescription entry</b> — structured Rx grid with validation for SPH, CYL, Axis, and ADD values</div>
+          </div>
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Live inventory status</b> — see real-time stock for every frame and lens option before confirming</div>
+          </div>
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Insurance integration</b> — check coverage and submit approval requests without leaving the POS</div>
+          </div>
+        </div>
+      </div>
+      <div class="spotlight-visual">
+        <div class="mock-screen">
+          <div class="mock-header">
+            <div class="mock-title">New Order · POS</div>
+            <div class="mock-badge">● Live</div>
+          </div>
+          <!-- Rx Grid Mock -->
+          <div style="background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:8px; padding:12px; margin-bottom:12px;">
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--text-tertiary); margin-bottom:8px;">Prescription (Rx)</div>
+            <div style="display:grid; grid-template-columns:60px 1fr 1fr 1fr; gap:1px; background:var(--border-subtle); border-radius:6px; overflow:hidden;">
+              <div style="background:var(--bg-subtle); padding:8px 6px; font-size:10px; font-weight:600; color:var(--text-tertiary); text-align:center;"></div>
+              <div style="background:var(--bg-subtle); padding:8px 6px; font-size:10px; font-weight:600; text-align:center;">SPH</div>
+              <div style="background:var(--bg-subtle); padding:8px 6px; font-size:10px; font-weight:600; text-align:center;">CYL</div>
+              <div style="background:var(--bg-subtle); padding:8px 6px; font-size:10px; font-weight:600; text-align:center;">AXIS</div>
+              <div style="background:var(--bg-subtle); padding:8px 6px; font-size:12px; font-weight:700; text-align:center;">OD</div>
+              <div style="background:var(--bg-surface); padding:8px 6px; font-size:12px; font-family:monospace; text-align:center;">-2.50</div>
+              <div style="background:var(--bg-surface); padding:8px 6px; font-size:12px; font-family:monospace; text-align:center;">-0.75</div>
+              <div style="background:var(--bg-surface); padding:8px 6px; font-size:12px; font-family:monospace; text-align:center;">180°</div>
+              <div style="background:var(--bg-subtle); padding:8px 6px; font-size:12px; font-weight:700; text-align:center;">OS</div>
+              <div style="background:var(--bg-surface); padding:8px 6px; font-size:12px; font-family:monospace; text-align:center;">-3.00</div>
+              <div style="background:var(--bg-surface); padding:8px 6px; font-size:12px; font-family:monospace; text-align:center;">-0.50</div>
+              <div style="background:var(--bg-surface); padding:8px 6px; font-size:12px; font-family:monospace; text-align:center;">175°</div>
+            </div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-avatar" style="background:var(--success-bg);color:var(--success-text)"><i data-lucide="glasses" style="width:14px;height:14px"></i></div>
+            <div class="mock-info"><div class="mock-name">Ray-Ban RB2140 · Black</div><div class="mock-sub">In stock: 4 units · SKU: RB-2140-BK</div></div>
+            <div class="mock-amount">850 EGP</div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-avatar" style="background:var(--info-bg);color:var(--info-text)"><i data-lucide="circle" style="width:14px;height:14px"></i></div>
+            <div class="mock-info"><div class="mock-name">Essilor Varilux — Progressive</div><div class="mock-sub">Thickness: 1.67 · Anti-reflective</div></div>
+            <div class="mock-amount">2,400 EGP</div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border-subtle);">
+            <div style="font-size:13px; color:var(--text-secondary);">Total · 2 items</div>
+            <div style="font-size:18px; font-weight:700; font-family:monospace;">3,250 EGP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spotlight 2: Insurance -->
+    <div class="feature-spotlight" data-animate>
+      <div class="spotlight-content">
+        <div class="spotlight-eyebrow">Insurance</div>
+        <h3 class="spotlight-title">Handle insurance without the headaches</h3>
+        <p class="spotlight-desc">OpticsPro manages insurance coverage verification, benefit limits, approval submissions, and claim tracking — all integrated into your regular workflow.</p>
+        <div class="spotlight-list">
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Coverage lookup</b> — instantly check patient benefits and remaining coverage limits</div>
+          </div>
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Approval workflow</b> — submit, track, and manage approval requests from a dedicated queue</div>
+          </div>
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Insurance reports</b> — month-end billing reports by insurer, grouped by type and approval status</div>
+          </div>
+        </div>
+      </div>
+      <div class="spotlight-visual">
+        <div class="mock-screen">
+          <div class="mock-header">
+            <div class="mock-title">Insurance · Claims</div>
+            <span class="badge badge-info">12 Pending</span>
+          </div>
+          <div class="mock-row" style="margin-bottom:8px">
+            <div class="mock-avatar" style="background:var(--success-bg);color:var(--success-text)">AS</div>
+            <div class="mock-info"><div class="mock-name">Ahmed Salah · Misr Insurance</div><div class="mock-sub">Coverage: 2,000 EGP · Used: 850 EGP</div></div>
+            <span class="badge badge-success">Approved</span>
+          </div>
+          <div class="mock-row" style="margin-bottom:8px">
+            <div class="mock-avatar" style="background:var(--warning-bg);color:var(--warning-text)">MH</div>
+            <div class="mock-info"><div class="mock-name">Mona Hassan · Allianz Egypt</div><div class="mock-sub">Coverage: 1,500 EGP · Pending review</div></div>
+            <span class="badge" style="background:var(--warning-bg);color:var(--warning-text)">Pending</span>
+          </div>
+          <div class="mock-row">
+            <div class="mock-avatar" style="background:var(--primary-subtle-bg);color:var(--primary-subtle-text)">KM</div>
+            <div class="mock-info"><div class="mock-name">Khaled Mohamed · GIG Insurance</div><div class="mock-sub">Coverage: 3,000 EGP · Full benefit</div></div>
+            <span class="badge badge-info">Submitted</span>
+          </div>
+          <div style="margin-top:12px; background:var(--success-bg); border-radius:8px; padding:10px 12px;">
+            <div style="font-size:11px; font-weight:600; color:var(--success-text); margin-bottom:4px;">This Month · Insurance Revenue</div>
+            <div style="font-size:20px; font-weight:700; font-family:monospace; color:var(--success-text)">47,200 EGP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spotlight 3: Multi-branch -->
+    <div class="feature-spotlight" data-animate>
+      <div class="spotlight-content">
+        <div class="spotlight-eyebrow">Multi-Branch</div>
+        <h3 class="spotlight-title">Run your whole chain from one place</h3>
+        <p class="spotlight-desc">Whether you have 2 branches or 20, OpticsPro gives you a unified view across everything — with fine-grained control over who can see and do what at each location.</p>
+        <div class="spotlight-list">
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Unified dashboard</b> — cross-branch revenue, orders, and performance at a glance</div>
+          </div>
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Stock transfers</b> — request and approve inventory transfers between branches</div>
+          </div>
+          <div class="spotlight-item">
+            <span class="spotlight-check"><i data-lucide="check"></i></span>
+            <div class="spotlight-item-text"><b>Role-based access</b> — define what each staff member can do, per branch</div>
+          </div>
+        </div>
+      </div>
+      <div class="spotlight-visual">
+        <div class="mock-screen">
+          <div class="mock-header">
+            <div class="mock-title">All Branches · Overview</div>
+            <span class="badge badge-primary">Live</span>
+          </div>
+          <div style="display:grid; gap:8px;">
+            <div style="background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:8px; padding:12px; display:flex; align-items:center; gap:10px;">
+              <div style="width:8px; height:8px; border-radius:50%; background:var(--success); flex:none;"></div>
+              <div style="flex:1;">
+                <div style="font-size:13px; font-weight:600;">Downtown · وسط البلد</div>
+                <div style="font-size:11px; color:var(--text-tertiary);">8 staff · 23 orders today</div>
+              </div>
+              <div style="font-family:monospace; font-weight:700; font-size:14px;">18,450</div>
+            </div>
+            <div style="background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:8px; padding:12px; display:flex; align-items:center; gap:10px;">
+              <div style="width:8px; height:8px; border-radius:50%; background:var(--success); flex:none;"></div>
+              <div style="flex:1;">
+                <div style="font-size:13px; font-weight:600;">Nasr City · مدينة نصر</div>
+                <div style="font-size:11px; color:var(--text-tertiary);">6 staff · 18 orders today</div>
+              </div>
+              <div style="font-family:monospace; font-weight:700; font-size:14px;">12,200</div>
+            </div>
+            <div style="background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:8px; padding:12px; display:flex; align-items:center; gap:10px;">
+              <div style="width:8px; height:8px; border-radius:50%; background:var(--warning); flex:none;"></div>
+              <div style="flex:1;">
+                <div style="font-size:13px; font-weight:600;">Alexandria · الإسكندرية</div>
+                <div style="font-size:11px; color:var(--warning-text);">Offline · Last sync 4m ago</div>
+              </div>
+              <div style="font-family:monospace; font-weight:700; font-size:14px;">8,750</div>
+            </div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <div style="flex:1; background:var(--primary-subtle-bg); border-radius:8px; padding:10px; text-align:center;">
+              <div style="font-size:10px; font-weight:600; color:var(--primary); margin-bottom:2px;">TOTAL REVENUE</div>
+              <div style="font-size:18px; font-weight:700; font-family:monospace; color:var(--primary-subtle-text);">39,400</div>
+            </div>
+            <div style="flex:1; background:var(--success-bg); border-radius:8px; padding:10px; text-align:center;">
+              <div style="font-size:10px; font-weight:600; color:var(--success-text); margin-bottom:2px;">TOTAL ORDERS</div>
+              <div style="font-size:18px; font-weight:700; font-family:monospace; color:var(--success-text);">41</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-12)" data-animate>
+      <div class="section-label"><i data-lucide="map"></i> How It Works</div>
+      <h2 class="section-title">Up and running in minutes</h2>
+      <p class="section-desc">Getting started with OpticsPro is simple. We guide you through every step of setup.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step-item" data-animate data-animate-delay="1">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Create your account</h3>
+        <p class="step-desc">Register your optical store, choose a plan, and set up your subdomain in under 5 minutes. No technical knowledge required.</p>
+      </div>
+      <div class="step-item" data-animate data-animate-delay="2">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Configure your store</h3>
+        <p class="step-desc">Add your branches, invite your team, connect SMS, and import your existing inventory through our guided onboarding wizard.</p>
+      </div>
+      <div class="step-item" data-animate data-animate-delay="3">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Start serving customers</h3>
+        <p class="step-desc">Open your first cash session and start processing orders. Your data is always available — online or offline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section class="section" id="pricing" style="background: var(--bg-surface);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-10)" data-animate>
+      <div class="section-label"><i data-lucide="tag"></i> Pricing</div>
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <p class="section-desc">Start free for 14 days. No credit card required. Upgrade when you're ready.</p>
+    </div>
+
+    <!-- Billing toggle -->
+    <div class="pricing-toggle" data-animate>
+      <span>Monthly</span>
+      <div class="toggle-track" id="billingToggle" role="switch" tabindex="0">
+        <div class="toggle-thumb"></div>
+      </div>
+      <span>Annual</span>
+      <span class="savings-badge" id="savingsBadge" style="display:none">Save 25%</span>
+    </div>
+
+    <div class="plans-grid" data-animate>
+      <!-- Starter -->
+      <div class="plan-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-desc">For single-location stores just getting started.</div>
+        <div class="plan-price-area">
+          <div class="plan-price"><span id="price-starter">800</span> <span class="per">EGP / month</span></div>
+          <div class="plan-orig" id="orig-starter" style="display:none">1,067 EGP / mo</div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat check"><i data-lucide="check"></i> 1 branch</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Up to 3 staff members</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> 300 orders / month</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> POS, Inventory, Customers</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Basic reports</div>
+          <div class="plan-feat cross"><i data-lucide="x"></i> Report export</div>
+          <div class="plan-feat cross"><i data-lucide="x"></i> Multi-branch</div>
+          <div class="plan-feat cross"><i data-lucide="x"></i> Priority support</div>
+        </div>
+        <a href="#register" class="btn btn-secondary plan-cta">Start Free Trial</a>
+      </div>
+
+      <!-- Professional -->
+      <div class="plan-card featured">
+        <div class="plan-popular">Most Popular</div>
+        <div class="plan-name">Professional</div>
+        <div class="plan-desc">For growing stores and small chains.</div>
+        <div class="plan-price-area">
+          <div class="plan-price"><span id="price-pro">2,400</span> <span class="per">EGP / month</span></div>
+          <div class="plan-orig" id="orig-pro" style="display:none">3,200 EGP / mo</div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat check"><i data-lucide="check"></i> Up to 3 branches</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Up to 10 staff members</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> 1,000 orders / month</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Everything in Starter</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Report export (CSV)</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Insurance management</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> SMS notifications</div>
+          <div class="plan-feat cross"><i data-lucide="x"></i> Dedicated support</div>
+        </div>
+        <a href="#register" class="btn btn-primary plan-cta"><i data-lucide="zap"></i> Start Free Trial</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="plan-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-desc">For large chains and multi-city operations.</div>
+        <div class="plan-price-area">
+          <div class="plan-price"><span id="price-ent">5,500</span> <span class="per">EGP / month</span></div>
+          <div class="plan-orig" id="orig-ent" style="display:none">7,333 EGP / mo</div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat check"><i data-lucide="check"></i> Unlimited branches</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Unlimited staff</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Unlimited orders</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Everything in Professional</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> API access</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Advanced audit log</div>
+          <div class="plan-feat check"><i data-lucide="check"></i> Dedicated 24/7 support</div>
+        </div>
+        <a href="#register" class="btn btn-secondary plan-cta">Start Free Trial</a>
+      </div>
+    </div>
+
+    <!-- Payment methods -->
+    <div class="text-center" style="margin-top:var(--space-10)" data-animate>
+      <p style="font-size:13px; color:var(--text-tertiary); margin-bottom:var(--space-4);">
+        Secure payment via
+      </p>
+      <div class="payment-methods">
+        <div class="payment-method"><i data-lucide="credit-card"></i> Visa / Mastercard</div>
+        <div class="payment-method"><i data-lucide="smartphone"></i> Vodafone Cash</div>
+        <div class="payment-method"><i data-lucide="smartphone"></i> Fawry</div>
+        <div class="payment-method"><i data-lucide="building-2"></i> Bank Transfer</div>
+        <div class="payment-method"><i data-lucide="smartphone"></i> InstaPay</div>
+      </div>
+      <p style="font-size:12px; color:var(--text-tertiary); margin-top:var(--space-5);">
+        <i data-lucide="lock" style="width:13px;height:13px;display:inline;vertical-align:middle;margin-right:4px;color:var(--success)"></i>
+        256-bit TLS encryption · PCI-DSS compliant · Your data never leaves Egypt
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-12)" data-animate>
+      <div class="section-label"><i data-lucide="message-square"></i> Reviews</div>
+      <h2 class="section-title">What optical store owners say</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-animate data-animate-delay="1">
+        <div class="testimonial-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="testimonial-text">
+          "OpticsPro completely changed how we run our 3 branches. Before, we were on WhatsApp and Excel. Now everything is in one place and our team loves it. <b>Processing an order used to take 10 minutes — it's now 2.</b>"
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">يأ</div>
+          <div>
+            <div class="testimonial-name">يوسف أبو النجا</div>
+            <div class="testimonial-role">Owner · Andalus Optics · 3 branches</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-animate data-animate-delay="2">
+        <div class="testimonial-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="testimonial-text">
+          "The insurance management alone is worth the subscription. We handle 200+ insurance claims a month and OpticsPro tracks every one of them. <b>Our month-end reporting went from 2 days to 20 minutes.</b>"
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">دس</div>
+          <div>
+            <div class="testimonial-name">Dr. Dalia Samir</div>
+            <div class="testimonial-role">Director · Vision Plus · 5 branches</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-animate data-animate-delay="3">
+        <div class="testimonial-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="testimonial-text">
+          "We've tried 3 systems before. OpticsPro is the first one that actually understands optical. The prescription grid, the frame inventory, the POS — <b>it's all designed the way we actually work.</b>"
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ام</div>
+          <div>
+            <div class="testimonial-name">Ahmed Mostafa</div>
+            <div class="testimonial-role">Owner · ClearView Optics · 1 branch</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-animate data-animate-delay="1">
+        <div class="testimonial-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="testimonial-text">
+          "The offline mode is a life-saver. Our Nasr City branch has spotty internet and they never miss a beat. <b>Everything syncs the moment connection returns.</b> No data lost ever."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">هر</div>
+          <div>
+            <div class="testimonial-name">Heba Rashad</div>
+            <div class="testimonial-role">Manager · GoldenFrame · 2 branches</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-animate data-animate-delay="2">
+        <div class="testimonial-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="testimonial-text">
+          "Customer support is excellent. They helped us migrate all our data and had us live in 2 days. The onboarding wizard is very easy — <b>our staff was fully trained in one afternoon.</b>"
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">مع</div>
+          <div>
+            <div class="testimonial-name">Mohamed Eid</div>
+            <div class="testimonial-role">Owner · NileVision · 4 branches</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-animate data-animate-delay="3">
+        <div class="testimonial-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="testimonial-text">
+          "Finally a system that supports Arabic properly. The RTL interface, the Arabic customer names, the currency format — <b>everything is built for the Egyptian market.</b> It feels natural."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">نح</div>
+          <div>
+            <div class="testimonial-name">Nadia Hamed</div>
+            <div class="testimonial-role">Owner · TopOptics · 2 branches</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REGISTRATION FORM
+     ============================================================ -->
+<section class="register-section" id="register">
+  <div class="container">
+    <div class="register-wrapper">
+
+      <!-- Left: Pitch -->
+      <div class="register-pitch" data-animate>
+        <div class="section-label" style="margin-bottom:var(--space-5)"><i data-lucide="zap"></i> Get Started Free</div>
+        <h2 class="rp-title">Start your 14-day free trial today</h2>
+        <p class="rp-desc">No credit card required. Full access to all Professional features during your trial. Setup takes less than 5 minutes.</p>
+
+        <div class="register-benefits">
+          <div class="register-benefit">
+            <div class="rb-icon"><i data-lucide="clock"></i></div>
+            <div class="rb-text">
+              <div class="rb-title">14 days completely free</div>
+              <div class="rb-desc">Full access to all features with no limits during trial</div>
+            </div>
+          </div>
+          <div class="register-benefit">
+            <div class="rb-icon"><i data-lucide="shield-check"></i></div>
+            <div class="rb-text">
+              <div class="rb-title">Your data is secure & local</div>
+              <div class="rb-desc">Data stored in Egypt, encrypted at rest and in transit</div>
+            </div>
+          </div>
+          <div class="register-benefit">
+            <div class="rb-icon"><i data-lucide="headphones"></i></div>
+            <div class="rb-text">
+              <div class="rb-title">Dedicated onboarding support</div>
+              <div class="rb-desc">We'll help you migrate your data and train your team</div>
+            </div>
+          </div>
+          <div class="register-benefit">
+            <div class="rb-icon"><i data-lucide="trending-up"></i></div>
+            <div class="rb-text">
+              <div class="rb-title">Cancel any time</div>
+              <div class="rb-desc">No contracts, no cancellation fees — ever</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="register-form" data-animate data-animate-delay="2">
+
+        <!-- Step dots -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-5);">
+          <div>
+            <div class="form-title" id="formTitle">Create your account</div>
+            <div class="form-sub" id="formSub">Step 1 of 3 — Business details</div>
+          </div>
+          <div class="form-steps">
+            <div class="form-step-dot active" id="dot1"></div>
+            <div class="form-step-dot" id="dot2"></div>
+            <div class="form-step-dot" id="dot3"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 1: Business Info -->
+        <div class="form-panel active" id="panel1">
+          <div class="form-row">
+            <div class="field">
+              <label for="biz_name">Business Name</label>
+              <div class="input-wrap"><i data-lucide="building-2" class="lead-icon"></i><input id="biz_name" class="input" placeholder="e.g. Andalus Optics" style="padding-left:36px"></div>
+            </div>
+            <div class="field">
+              <label for="biz_type">Business Type</label>
+              <select id="biz_type" class="select">
+                <option value="">Select type…</option>
+                <option>Optical Store Chain</option>
+                <option>Single Store</option>
+                <option>Lens Lab</option>
+                <option>Optical Clinic</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="biz_subdomain">Your Store URL <span style="font-size:11px; color:var(--text-tertiary);">(subdomain)</span></label>
+            <div style="display:flex; align-items:center; gap:0; border:1px solid var(--border-default); border-radius:var(--radius-md); overflow:hidden; background:var(--bg-surface);">
+              <input id="biz_subdomain" class="input" placeholder="yourstorenname" style="border:0; border-radius:0; flex:1;" oninput="updateSubdomain(this.value)">
+              <span style="padding:9px 12px; background:var(--bg-subtle); color:var(--text-tertiary); font-size:13px; border-inline-start:1px solid var(--border-default); white-space:nowrap;">.opticspro.app</span>
+            </div>
+            <span class="field-hint" id="subdomainPreview">Your store will be accessible at: <b id="subdomainUrl">yourstorenname.opticspro.app</b></span>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="owner_name">Owner's Full Name</label>
+              <input id="owner_name" class="input" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <div class="input-wrap"><i data-lucide="phone" class="lead-icon"></i><input id="phone" class="input" placeholder="+20 10 1234 5678" dir="ltr" style="padding-left:36px"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Work Email</label>
+            <div class="input-wrap"><i data-lucide="mail" class="lead-icon"></i><input id="email" class="input" type="email" placeholder="you@yourbusiness.com" dir="ltr" style="padding-left:36px"></div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap"><i data-lucide="lock" class="lead-icon"></i><input id="password" class="input" type="password" placeholder="Min. 8 characters" dir="ltr" style="padding-left:36px"></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center; font-size:15px;" onclick="goToPanel(2)">
+            Continue to Plan Selection <i data-lucide="arrow-right"></i>
+          </button>
+          <div class="form-terms" style="margin-top:var(--space-4)">
+            By creating an account you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+          </div>
+        </div>
+
+        <!-- PANEL 2: Plan Selection -->
+        <div class="form-panel" id="panel2">
+          <div class="field">
+            <label>Choose your plan</label>
+            <div class="plan-select-grid">
+              <div class="plan-select-opt" id="pso-starter" onclick="selectPlan('starter')">
+                <div class="pso-check"><i data-lucide="check"></i></div>
+                <div class="pso-name">Starter</div>
+                <div class="pso-price">800</div>
+                <div class="pso-per">EGP / mo</div>
+              </div>
+              <div class="plan-select-opt selected" id="pso-pro" onclick="selectPlan('pro')">
+                <div class="pso-check"><i data-lucide="check"></i></div>
+                <div class="pso-name">Professional</div>
+                <div class="pso-price">2,400</div>
+                <div class="pso-per">EGP / mo</div>
+              </div>
+              <div class="plan-select-opt" id="pso-ent" onclick="selectPlan('ent')">
+                <div class="pso-check"><i data-lucide="check"></i></div>
+                <div class="pso-name">Enterprise</div>
+                <div class="pso-price">5,500</div>
+                <div class="pso-per">EGP / mo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <div class="hb-label">Your trial</div>
+            <div class="hb-text">You'll start with a <b>14-day free trial</b> of the <b id="selectedPlanName">Professional</b> plan. No charges until your trial ends.</div>
+          </div>
+
+          <div class="field">
+            <label>Number of branches</label>
+            <select class="select" id="num_branches">
+              <option>1 branch</option>
+              <option selected>2-3 branches</option>
+              <option>4-10 branches</option>
+              <option>11+ branches</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>How did you hear about us?</label>
+            <select class="select" id="referral">
+              <option value="">Select…</option>
+              <option>Google Search</option>
+              <option>Referral from another store</option>
+              <option>Social Media</option>
+              <option>Trade show / Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div style="display:flex; gap:var(--space-3);">
+            <button class="btn btn-secondary" style="flex:1; justify-content:center;" onclick="goToPanel(1)">
+              <i data-lucide="arrow-left"></i> Back
+            </button>
+            <button class="btn btn-primary" style="flex:2; justify-content:center; font-size:15px;" onclick="goToPanel(3)">
+              Continue to Payment <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 3: Payment -->
+        <div class="form-panel" id="panel3">
+          <div class="field">
+            <label>Payment method <span style="font-size:11px; color:var(--text-tertiary);">(for after your free trial)</span></label>
+            <div class="payment-options">
+              <div class="payment-opt selected" id="pay-card" onclick="selectPayment('card')">
+                <i data-lucide="credit-card"></i>
+                <span>Credit / Debit Card</span>
+                <div class="payment-opt-radio"></div>
+              </div>
+              <div class="payment-opt" id="pay-vodafone" onclick="selectPayment('vodafone')">
+                <i data-lucide="smartphone"></i>
+                <span>Vodafone Cash</span>
+                <div class="payment-opt-radio"></div>
+              </div>
+              <div class="payment-opt" id="pay-fawry" onclick="selectPayment('fawry')">
+                <i data-lucide="store"></i>
+                <span>Fawry</span>
+                <div class="payment-opt-radio"></div>
+              </div>
+              <div class="payment-opt" id="pay-bank" onclick="selectPayment('bank')">
+                <i data-lucide="building-2"></i>
+                <span>Bank Transfer</span>
+                <div class="payment-opt-radio"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card fields (shown for card payment) -->
+          <div class="card-fields show" id="card-fields">
+            <div class="field" style="margin-bottom:0">
+              <label for="cc_num">Card Number</label>
+              <div class="input-wrap"><i data-lucide="credit-card" class="lead-icon"></i><input id="cc_num" class="input" placeholder="•••• •••• •••• ••••" dir="ltr" maxlength="19" style="padding-left:36px; font-family:monospace"></div>
+            </div>
+            <div class="card-row">
+              <div class="field" style="margin-bottom:0">
+                <label for="cc_exp">Expiry</label>
+                <input id="cc_exp" class="input" placeholder="MM / YY" dir="ltr">
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="cc_cvc">CVC</label>
+                <input id="cc_cvc" class="input" placeholder="•••" maxlength="4" dir="ltr">
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="cc_name">Name on Card</label>
+              <input id="cc_name" class="input" placeholder="Full name as on card">
+            </div>
+          </div>
+
+          <!-- Vodafone fields -->
+          <div class="card-fields" id="vodafone-fields">
+            <div class="field" style="margin-bottom:0">
+              <label for="vf_phone">Vodafone Cash Number</label>
+              <div class="input-wrap"><i data-lucide="phone" class="lead-icon"></i><input id="vf_phone" class="input" placeholder="01X XXXX XXXX" dir="ltr" style="padding-left:36px"></div>
+            </div>
+            <div style="background:var(--info-bg); border-radius:8px; padding:10px 12px; font-size:13px; color:var(--info-text);">
+              <i data-lucide="info" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              After registration, you'll receive an OTP to confirm your Vodafone Cash number.
+            </div>
+          </div>
+
+          <!-- Fawry fields -->
+          <div class="card-fields" id="fawry-fields">
+            <div style="background:var(--info-bg); border-radius:8px; padding:10px 12px; font-size:13px; color:var(--info-text); margin-bottom:0">
+              <i data-lucide="info" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px;"></i>
+              After registration, you'll receive a Fawry reference code to pay at any Fawry outlet or through your bank app.
+            </div>
+          </div>
+
+          <!-- Bank Transfer fields -->
+          <div class="card-fields" id="bank-fields">
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-subtle); border-radius:8px; padding:12px; font-size:13px; color:var(--text-secondary);">
+              <div style="font-weight:600; color:var(--text-primary); margin-bottom:6px;">Bank Transfer Details</div>
+              <div>Bank: Commercial International Bank (CIB)</div>
+              <div>Account: 1234567890</div>
+              <div>Account Name: OpticsPro Egypt LLC</div>
+              <div style="margin-top:6px; font-size:12px; color:var(--text-tertiary)">Payment instructions will be emailed after registration.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:var(--space-3); margin-block:var(--space-4); padding:10px 14px; background:var(--success-bg); border-radius:var(--radius-md);">
+            <i data-lucide="lock" style="width:16px;height:16px;color:var(--success);flex:none;"></i>
+            <div style="font-size:13px; color:var(--success-text);">Your trial starts today. <b>No charge until 14 days are up.</b></div>
+          </div>
+
+          <div style="display:flex; gap:var(--space-3);">
+            <button class="btn btn-secondary" style="flex:1; justify-content:center;" onclick="goToPanel(2)">
+              <i data-lucide="arrow-left"></i> Back
+            </button>
+            <button class="btn btn-primary" style="flex:2; justify-content:center; font-size:15px;" onclick="submitRegistration()">
+              <i data-lucide="play"></i> Start Free Trial
+            </button>
+          </div>
+
+          <div class="form-terms" style="margin-top:var(--space-4)">
+            <i data-lucide="lock" style="width:12px;height:12px;display:inline;vertical-align:middle;color:var(--success);margin-right:4px;"></i>
+            Secured by 256-bit TLS encryption. Your data is stored securely in Egypt.
+          </div>
+        </div>
+
+        <!-- Success state -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon"><i data-lucide="check"></i></div>
+          <div class="success-title">Your trial has started! 🎉</div>
+          <p class="success-desc">
+            Welcome to OpticsPro. We've sent setup instructions to your email.<br><br>
+            Your store is being created — you'll receive access within a few minutes.
+          </p>
+          <a href="OpticsPro Onboarding.html" class="btn btn-primary btn-lg" style="margin-top:var(--space-5); justify-content:center; width:100%">
+            <i data-lucide="arrow-right"></i> Continue Setup
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="section" id="faq" style="background:var(--bg-surface);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-12)" data-animate>
+      <div class="section-label"><i data-lucide="help-circle"></i> FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+
+    <div class="faq-list" data-animate>
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is my data safe? Where is it stored?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          Yes, completely. All data is stored in secure servers in Egypt, encrypted at rest using AES-256 and in transit with TLS 1.3. We are fully compliant with Egyptian data protection regulations. Your data never leaves Egypt.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I import my existing customer and inventory data?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          Yes. We support CSV imports for customers, inventory (frames and lenses), and historical orders. Our onboarding team will help you prepare and import your data. Most stores are fully migrated within 1-2 business days.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What happens after my 14-day trial ends?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          You'll receive an email reminder 3 days before your trial ends. If you've added a payment method, your chosen plan will activate automatically. If not, your account will switch to a read-only mode (no data is deleted) until you activate a subscription.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does it work on mobile phones and tablets?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          Yes. OpticsPro is fully responsive and works on any device — smartphones, tablets, and desktop computers. Many stores use tablets mounted at the counter for POS. The interface is designed for touch.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Which insurance companies are supported?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          We support all major insurance providers in Egypt including Misr Insurance, Allianz Egypt, AXA Egypt, GIG Insurance, MetLife, and others. Custom insurance configurations can be added on request for Enterprise plans.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I add more branches later?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          Absolutely. You can upgrade your plan and add new branches at any time from your settings. Branch additions are prorated to your current billing cycle.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is there an Arabic interface?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          Yes! OpticsPro fully supports Arabic (RTL) with a proper Arabic font (IBM Plex Sans Arabic) and correct right-to-left layout. You can switch between Arabic and English at any time. All reports, receipts, and documents can be generated in either language.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What kind of support is available?
+          <i data-lucide="plus"></i>
+        </button>
+        <div class="faq-a">
+          All plans include email and chat support. Professional plans get priority support with a 4-hour response guarantee during business hours. Enterprise plans get a dedicated account manager and 24/7 phone support.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA SECTION
+     ============================================================ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready to modernize your optical store?</h2>
+      <p class="cta-desc">Join 500+ optical stores already running on OpticsPro. Start your free trial today.</p>
+      <div class="cta-actions">
+        <a href="#register" class="btn btn-xl cta-btn-white">
+          <i data-lucide="play"></i>
+          Start 14-Day Free Trial
+        </a>
+        <a href="OpticsPro Dashboard.html" class="btn btn-xl cta-btn-outline">
+          <i data-lucide="eye"></i>
+          View Live Demo
+        </a>
+      </div>
+      <div class="cta-trust">
+        <div class="cta-trust-item"><i data-lucide="check-circle-2"></i> No credit card required</div>
+        <div class="cta-trust-item"><i data-lucide="check-circle-2"></i> 14-day free trial</div>
+        <div class="cta-trust-item"><i data-lucide="check-circle-2"></i> Cancel any time</div>
+        <div class="cta-trust-item"><i data-lucide="check-circle-2"></i> Data stays in Egypt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-mark"><i data-lucide="glasses"></i></div>
+        <div class="footer-brand-name">Optics<b>Pro</b></div>
+        <p class="footer-brand-desc">The complete management platform for optical stores in Egypt and the Arab world. POS, inventory, insurance, and more.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#features" class="footer-link">Features</a>
+          <a href="#pricing" class="footer-link">Pricing</a>
+          <a href="OpticsPro Dashboard.html" class="footer-link">Live Demo</a>
+          <a href="#register" class="footer-link">Free Trial</a>
+          <a href="#" class="footer-link">Changelog</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="#faq" class="footer-link">FAQ</a>
+          <a href="#" class="footer-link">Documentation</a>
+          <a href="#" class="footer-link">Status Page</a>
+          <a href="#" class="footer-link">Contact Us</a>
+          <a href="#" class="footer-link">WhatsApp Support</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Data Security</a>
+          <a href="#" class="footer-link">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 OpticsPro · All rights reserved · Built for Egyptian optical stores</div>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">Privacy</a>
+        <a href="#" class="footer-bottom-link">Terms</a>
+        <a href="#" class="footer-bottom-link">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// Initialize Lucide icons
+lucide.createIcons();
+
+// ---- Theme switcher ----
+const themeSeg = document.getElementById('theme-seg');
+const html = document.documentElement;
+
+function applyTheme(t) {
+  html.dataset.theme = t;
+  themeSeg.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.themeBtn === t ? 'true' : 'false');
+  });
+}
+
+const savedTheme = localStorage.getItem('opticspro-theme') || 'light';
+applyTheme(savedTheme);
+
+themeSeg.addEventListener('click', e => {
+  const btn = e.target.closest('[data-theme-btn]');
+  if (!btn) return;
+  applyTheme(btn.dataset.themeBtn);
+  localStorage.setItem('opticspro-theme', btn.dataset.themeBtn);
+});
+
+// ---- Mobile nav ----
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+mobileMenuBtn.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  mobileMenuBtn.setAttribute('aria-expanded', isOpen);
+  mobileMenuBtn.innerHTML = isOpen
+    ? '<i data-lucide="x"></i>'
+    : '<i data-lucide="menu"></i>';
+  lucide.createIcons();
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+    lucide.createIcons();
+  });
+});
+
+// ---- Preview chart bars ----
+const heights = [45, 62, 38, 75, 55, 88, 72];
+const chart = document.getElementById('previewChart');
+if (chart) {
+  heights.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'preview-bar-item' + (i === 5 ? ' active' : '');
+    bar.style.height = h + '%';
+    chart.appendChild(bar);
+  });
+}
+
+// ---- Billing toggle ----
+const billingToggle = document.getElementById('billingToggle');
+const savingsBadge = document.getElementById('savingsBadge');
+let isAnnual = false;
+
+const prices = {
+  monthly: { starter: '800', pro: '2,400', ent: '5,500' },
+  annual:  { starter: '600', pro: '1,800', ent: '4,125' }
+};
+
+billingToggle.addEventListener('click', () => {
+  isAnnual = !isAnnual;
+  billingToggle.classList.toggle('on', isAnnual);
+  savingsBadge.style.display = isAnnual ? 'inline-flex' : 'none';
+
+  const set = isAnnual ? prices.annual : prices.monthly;
+  document.getElementById('price-starter').textContent = set.starter;
+  document.getElementById('price-pro').textContent = set.pro;
+  document.getElementById('price-ent').textContent = set.ent;
+
+  ['starter', 'pro', 'ent'].forEach(k => {
+    const origEl = document.getElementById('orig-' + k);
+    if (origEl) origEl.style.display = isAnnual ? 'block' : 'none';
+  });
+});
+
+billingToggle.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); billingToggle.click(); }
+});
+
+// ---- Scroll animations ----
+const animatedEls = document.querySelectorAll('[data-animate]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+animatedEls.forEach(el => observer.observe(el));
+
+// ---- Counter animation ----
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count, 10);
+  const duration = 1500;
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const current = Math.round(ease * target);
+    if (target >= 1000000) {
+      el.textContent = (current / 1000000).toFixed(1) + 'M';
+    } else if (target >= 1000) {
+      el.textContent = (current >= 1000 ? Math.floor(current / 1000) + ',' + String(current % 1000).padStart(3, '0') : current);
+    } else {
+      el.textContent = current;
+    }
+    if (p < 1) requestAnimationFrame(step);
+    else {
+      if (target >= 1000000) el.textContent = '1.2M';
+      else el.textContent = el.dataset.count;
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stats-grid').forEach(el => counterObserver.observe(el));
+
+// ---- FAQ ----
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ---- Form multi-step ----
+let currentPanel = 1;
+
+function goToPanel(n) {
+  document.getElementById('panel' + currentPanel).classList.remove('active');
+  document.getElementById('panel' + n).classList.add('active');
+  currentPanel = n;
+
+  // Update dots
+  for (let i = 1; i <= 3; i++) {
+    const dot = document.getElementById('dot' + i);
+    dot.classList.remove('active', 'done');
+    if (i < n) dot.classList.add('done');
+    else if (i === n) dot.classList.add('active');
+  }
+
+  // Update titles
+  const titles = {
+    1: { title: 'Create your account', sub: 'Step 1 of 3 — Business details' },
+    2: { title: 'Choose your plan', sub: 'Step 2 of 3 — Plan & preferences' },
+    3: { title: 'Payment details', sub: 'Step 3 of 3 — Billing info' }
+  };
+  document.getElementById('formTitle').textContent = titles[n].title;
+  document.getElementById('formSub').textContent = titles[n].sub;
+}
+
+// ---- Plan selection ----
+let selectedPlan = 'pro';
+function selectPlan(plan) {
+  ['starter', 'pro', 'ent'].forEach(p => {
+    document.getElementById('pso-' + p).classList.toggle('selected', p === plan);
+  });
+  selectedPlan = plan;
+  const names = { starter: 'Starter', pro: 'Professional', ent: 'Enterprise' };
+  document.getElementById('selectedPlanName').textContent = names[plan];
+}
+
+// ---- Payment selection ----
+let selectedPayment = 'card';
+function selectPayment(method) {
+  ['card', 'vodafone', 'fawry', 'bank'].forEach(m => {
+    document.getElementById('pay-' + m).classList.toggle('selected', m === method);
+  });
+  selectedPayment = method;
+
+  // Show/hide fields
+  document.getElementById('card-fields').classList.toggle('show', method === 'card');
+  document.getElementById('vodafone-fields').classList.toggle('show', method === 'vodafone');
+  document.getElementById('fawry-fields').classList.toggle('show', method === 'fawry');
+  document.getElementById('bank-fields').classList.toggle('show', method === 'bank');
+}
+
+// ---- Subdomain preview ----
+function updateSubdomain(val) {
+  const slug = val.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-');
+  document.getElementById('subdomainUrl').textContent = (slug || 'yourstore') + '.opticspro.app';
+}
+
+// ---- Registration submit ----
+function submitRegistration() {
+  const btn = event.currentTarget;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner" style="border-color:rgba(255,255,255,.3);border-right-color:white"></span> Creating your account…';
+
+  setTimeout(() => {
+    document.getElementById('panel3').classList.remove('active');
+    document.getElementById('formSuccess').classList.add('show');
+    document.getElementById('formTitle').textContent = 'Welcome to OpticsPro!';
+    document.getElementById('formSub').textContent = 'Your free trial is ready';
+    ['dot1','dot2','dot3'].forEach(id => {
+      const d = document.getElementById(id);
+      d.classList.remove('active');
+      d.classList.add('done');
+      d.style.background = 'var(--success)';
+    });
+    lucide.createIcons();
+  }, 1800);
+}
+
+// ---- Smooth scroll for anchor links ----
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ---- Nav active state on scroll ----
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    link.classList.toggle('active', href === '#' + current);
+  });
+}, { passive: true });
+
+// ---- Spinner keyframes (inline) ----
+const style = document.createElement('style');
+style.textContent = '@keyframes spin { to { transform: rotate(360deg); } } .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3); border-right-color: white; border-radius: 50%; animation: spin .6s linear infinite; }';
+document.head.appendChild(style);
+
+// re-init icons after any DOM changes
+lucide.createIcons();
+</script>
+</body>
+</html>
